@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru" data-view="street">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06172a" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Амстердам — голландский домик в Самаре</title>
+    <link rel="icon" href="mill.svg" />
+    <link rel="preload" href="fonts/cormorant-garamond-lat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="amsterdam-rain">
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <defs>
+        <path id="arr" d="M2 12h19m-7-7 7 7-7 7" />
+        <path id="cross" d="M5 5l14 14m0-14L5 19" />
+        <path id="upRight" d="M4 20 20 4M6 4h14v14" />
+        <path
+          id="pin"
+          d="M12 22c1.7-2 7.6-8.6 7.6-13A7.6 7.6 0 0 0 4.4 9C4.4 13.4 10.3 20 12 22ZM9.4 9a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0"
+        />
+        <path id="full" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
+      </defs>
+    </svg>
+    <div id="environment" aria-hidden="true">
+      <div class="poster"></div>
+      <div class="static-house"></div>
+      <canvas></canvas>
+      <div class="shade"></div>
+    </div>
+    <header>
+      <a href="#street" data-go="street" aria-label="Амстердам. На главную" class="logo"
+        ><img alt="" src="mill.svg"
+      /></a>
+      <nav id="nav" aria-label="Главное меню">
+        <a href="#rooms" data-go="rooms">Залы</a>
+        <a href="https://amsterdam63.ru/menu_new.html" target="_blank" rel="noopener">Меню</a>
+        <a href="https://amsterdam63.ru/bankety.html" target="_blank" rel="noopener">Банкеты</a>
+        <a href="https://amsterdam63.ru/sobytiya.html" target="_blank" rel="noopener">События</a>
+        <a href="https://amsterdam63.ru/kontakty.html" target="_blank" rel="noopener">Контакты</a>
+      </nav>
+      <div class="actions">
+        <a href="tel:+78462230220" class="telephone">+7 (846) 223-02-20</a>
+        <button class="book" data-go="reserve">
+          Забронировать столик <svg class="icon ne"><use href="#upRight" /></svg>
+        </button>
+      </div>
+      <button class="menu" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section id="street" aria-label="Вечер у кафе">
+        <h1>
+          <svg viewBox="0 0 1586 370" role="img" aria-label="Amsterdam">
+            <defs>
+              <clipPath id="ridgeline">
+                <path
+                  d="M0 0H1586V335H1180L1120 249L1095 210L1093 196L1091 210L1057 273L1024 339L976 304L943 293L925 274L908 292L755 291L716 240L677 291L547 291L529 269L505 292L486 300L445 346H0Z"
+                />
+              </clipPath>
+            </defs>
+            <text
+              x="793"
+              y="289"
+              text-anchor="middle"
+              textLength="1368"
+              lengthAdjust="spacingAndGlyphs"
+              clip-path="url(#ridgeline)"
+            >
+              AMSTERDAM
+            </text>
+          </svg>
+        </h1>
+        <button class="frontdoor" data-go="rooms" aria-label="Открыть дом"></button>
+        <div class="invite">
+          <h2>Голландский домик в Самаре</h2>
+          <button class="primary" data-go="rooms">
+            Посмотреть залы <svg class="icon down"><use href="#arr" /></svg>
+          </button>
+        </div>
+      </section>
+      <section id="rooms" aria-label="Выбор зала" inert>
+        <div class="markers"></div>
+        <div class="directory">
+          <button class="back" data-go="street">
+            <svg class="icon left"><use href="#arr" /></svg> К фасаду
+          </button>
+          <h2 tabindex="-1">Выберите <em>зал</em></h2>
+          <div class="options"></div>
+          <button class="party" data-go="banquet">
+            Подобрать зал для праздника <svg class="icon ne"><use href="#upRight" /></svg>
+          </button>
+        </div>
+      </section>
+      <section id="detail" aria-label="Запрос столика" inert>
+        <div class="gallery">
+          <img id="photo" src="media/855.jpg" alt="Второй этаж" />
+          <button class="back" data-go="rooms">
+            <svg class="icon left"><use href="#arr" /></svg> Все залы
+          </button>
+          <div class="caption">
+            <h2 tabindex="-1"></h2>
+            <div class="pictures">
+              <button class="round" data-slide="-1" aria-label="Предыдущее фото">
+                <svg class="icon left"><use href="#arr" /></svg>
+              </button>
+              <button class="round" data-slide="1" aria-label="Следующее фото">
+                <svg class="icon"><use href="#arr" /></svg>
+              </button>
+              <span id="current">01</span><i></i><span id="count"></span>
+              <button class="round enlarge" aria-label="Развернуть фотографию" aria-pressed="false">
+                <svg class="icon"><use href="#full" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="paper">
+            <div class="paperhead">
+              <a href="tel:+78462230220">+7 (846) 223-02-20</a
+              ><button class="round" id="close" aria-label="Закрыть">
+                <svg class="icon"><use href="#cross" /></svg>
+              </button>
+            </div>
+            <div class="ink"><img src="media/delft.webp" alt="" /></div>
+            <h2 id="formTitle">Бронь столика</h2>
+            <form id="request">
+              <div class="hall">
+                <select name="hall" aria-label="Выбрать зал">
+                  <option value="-1">Любой зал</option>
+                  <option value="0">Первый этаж</option>
+                  <option value="1">Второй этаж</option>
+                  <option value="2">VIP-зал</option>
+                </select>
+              </div>
+              <div class="field occasion" hidden>
+                <label for="cause">Повод</label>
+                <select id="cause" name="cause">
+                  <option>День рождения</option>
+                  <option>Свадьба</option>
+                  <option>Юбилей</option>
+                  <option>Корпоратив</option>
+                  <option>Другое событие</option>
+                </select>
+              </div>
+              <div class="pair">
+                <label class="field">Дата<input type="date" name="date" required /></label>
+                <label class="field">Время<input type="time" name="time" required /></label>
+              </div>
+              <div class="guests">
+                <label for="people">Количество гостей</label>
+                <button type="button" class="round" data-n="-1" aria-label="Уменьшить число гостей">−</button>
+                <input id="people" type="number" name="guests" min="1" max="999" value="4" required />
+                <button type="button" class="round" data-n="1" aria-label="Увеличить число гостей">+</button>
+              </div>
+              <label class="field note"
+                >Пожелания<input
+                  type="text"
+                  name="wish"
+                  placeholder="Например, столик у окна"
+                  maxlength="160"
+                  autocomplete="off"
+              /></label>
+              <button type="submit" class="primary">
+                Подготовить запрос <svg class="icon"><use href="#arr" /></svg>
+              </button>
+              <p class="hint">Составим текст для администратора. Бронь действует после подтверждения кафе.</p>
+            </form>
+            <div class="draft" hidden>
+              <p>Проверьте текст и передайте его администратору по телефону или через форму кафе.</p>
+              <textarea readonly aria-label="Текст запроса"></textarea>
+              <button class="primary copy">Скопировать текст</button>
+              <a
+                class="official"
+                href="https://amsterdam63.ru/index/onlajn-bronirovanie.html"
+                target="_blank"
+                rel="noopener"
+                >К форме кафе <svg class="icon ne"><use href="#upRight" /></svg
+              ></a>
+              <button class="edit">Изменить запрос</button>
+              <p class="hint">Запрос пока не отправлен.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer>
+      <a href="https://amsterdam63.ru/kontakty.html" target="_blank" rel="noopener" class="address"
+        ><svg class="icon"><use href="#pin" /></svg>Самара, Стара Загора, 149А</a
+      >
+      <div class="controls">
+        <button id="activate" hidden>Оживить улицу</button>
+        <button id="cinema" aria-label="Смотреть без интерфейса" title="Смотреть без интерфейса">
+          <svg class="icon"><use href="#full" /></svg>
+        </button>
+        <button id="sound" aria-pressed="false" aria-label="Включить звук">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M2 11v2m4-6v10m4-13v16m4-14v12m4-9v6m4-4v2" />
+            <path class="slash" d="M2 22 22 2" /></svg
+          ><span>Звук выключен</span>
+        </button>
+      </div>
+    </footer>
+    <button class="round exit" aria-label="Показать интерфейс">
+      <svg class="icon"><use href="#cross" /></svg>
+    </button>
+    <div id="message" role="status"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
