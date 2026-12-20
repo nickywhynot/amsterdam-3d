@@ -381,11 +381,6 @@ footer .controls {
   min-width: 28px;
   justify-content: center;
 }
-#activate {
-  color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
 #sound[aria-pressed="true"] .slash {
   display: none;
 }
@@ -393,7 +388,7 @@ footer .controls {
   color: var(--gold);
 }
 :not(.live) body #cinema,
-:root:not([data-view="street"]) :is(#cinema, #activate) {
+:root:not([data-view="street"]) #cinema {
   display: none;
 }
 section {
@@ -1195,7 +1190,7 @@ aside {
   }
   #street h1 {
     width: 100%;
-    top: 16.5%;
+    top: max(calc(var(--bar) * 0.88), calc(50% - min(34vw, 27.5dvh) - 28vw));
     left: 50%;
     z-index: 2;
   }
@@ -1206,9 +1201,17 @@ aside {
     overflow: hidden;
   }
   .poster {
-    background-size: max(100vw, 198vw) auto;
-    background-position: 44% center;
-    mask-image: linear-gradient(to bottom, transparent 22%, black 34%, black 66%, transparent 78%);
+    background: none;
+  }
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% + 8px);
+    height: min(103.84vw, 85.5dvh);
+    transform: translateY(-50%);
+    background: url(media/exterior.webp) 45% center / min(166vw, 136.7dvh) auto no-repeat;
+    mask-image: linear-gradient(transparent, black 17% 81%, transparent);
   }
   .invite {
     bottom: 12.1dvh;
@@ -1253,13 +1256,6 @@ aside {
     font-size: 13px;
     min-width: 25px !important;
     justify-content: center;
-  }
-  .controls #activate {
-    font-size: 12px;
-  }
-  [data-view="street"] footer:has(#activate:not([hidden])) .address {
-    max-width: 40vw;
-    line-height: 1.27;
   }
   .markers {
     top: 33.7%;
