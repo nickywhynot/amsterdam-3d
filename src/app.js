@@ -56,8 +56,7 @@ let view = "street",
   my = 0,
   hover = 0,
   film = 0,
-  selected = 1,
-  explicit = false
+  selected = 1
 let clip = null,
   timeoutId,
   ticket = 0,
@@ -156,7 +155,7 @@ function configure(i, banquet = false) {
   edit()
   slide()
 }
-const active = () => Boolean(scene && (!prefers.matches || explicit))
+const active = () => Boolean(scene && !prefers.matches)
 function progress(current, target, duration, done) {
   if (!active() || duration === 0 || Math.abs(current - target) < 0.001) {
     clip = null
@@ -307,8 +306,6 @@ async function startStage(restart = true) {
   }
   if (pending) return pending
   let token = ++ticket
-  $("#activate").textContent = "Загружаем…"
-  $("#activate").disabled = true
   pending = (async () => {
     try {
       const { makeStage } = await import("./stage.js")
@@ -326,7 +323,6 @@ async function startStage(restart = true) {
       if (restart) story = 0
       render()
       root.classList.add("live")
-      $("#activate").hidden = true
       if (proof) {
         window.paint = (t, a = 0, b = 0, ui, chosen = 1, position = 0, stageCam = 0) => {
           time = t
@@ -349,11 +345,8 @@ async function startStage(restart = true) {
       scene = null
       root.classList.remove("live")
       info("3D недоступно. Фотографии и выбор залов работают.")
-      $("#activate").hidden = true
     } finally {
       pending = null
-      $("#activate").disabled = false
-      $("#activate").textContent = "Оживить улицу"
     }
   })()
   return pending
@@ -363,8 +356,7 @@ function init() {
     startStage().then(() => {
       if (scene && view === "street") setCinema(true)
     })
-  } else if (proof || (!prefers.matches && !small.matches)) startStage()
-  else $("#activate").hidden = false
+  } else if (proof || !prefers.matches) startStage()
 }
 window.addEventListener("resize", () => {
   scene?.resize()
@@ -399,10 +391,6 @@ $("canvas").addEventListener("webglcontextrestored", () => {
   }
 })
 $("#sound").onclick = toggleSound
-$("#activate").onclick = () => {
-  explicit = true
-  startStage()
-}
 $("#cinema").onclick = () => setCinema(true)
 $(".exit").onclick = () => setCinema(false)
 $(".menu").onclick = () => toggleMenu(!menu)

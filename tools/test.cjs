@@ -38,9 +38,9 @@ async function exercise(b, w, h, reduced = false, blocked = false) {
         await click(".menu")
         await page.locator("nav").waitFor()
         await click(".menu")
-        await click("#activate")
       }
     }
+    assert.equal(await page.locator("#activate").count(), 0)
     if (!reduced && !blocked) {
       await page.locator("html.live").waitFor({ timeout: 18000 })
       await click("#sound")

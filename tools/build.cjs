@@ -6,7 +6,7 @@ const opts = {
   splitting: true,
   format: "esm",
   target: "es2020",
-  chunkNames: "part-[name]",
+  chunkNames: "part-[name]-[hash]",
   minify: true,
   legalComments: "eof",
   logLevel: "info",

@@ -5,7 +5,7 @@ import { weather } from "./weather.js"
 export function bounds(w, h) {
   const phone = w < 760 && w / h < 1.08
 
-  const base = phone ? Math.min(w / 795, h / 1120) : Math.min(h / 992, w / 1095)
+  const base = phone ? Math.min(w / 955, h / 1160) : Math.min(h / 992, w / 1095)
   const s = phone ? Math.min(w / 1138, (h * 0.46) / 925) : Math.min((w * 0.624) / 1080, (h * 0.816) / 916)
   const cx = phone ? w * 0.5 : w * 0.322,
     cy = phone ? h * 0.337 : h * 0.499
@@ -58,7 +58,7 @@ export async function makeStage(canvas) {
     const aimX = -lens * (phone ? 200 : 265)
     const aimY = lens * 213
     const ax = phone ? -46 : 0,
-      ay = phone ? 6 : 0
+      ay = phone ? -22 : 0
     const moveX =
       (px * 14 + cos(t * 0.41) * 3) * (1 - f) +
       approach * 53 +
