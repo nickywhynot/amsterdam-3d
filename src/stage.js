@@ -24,8 +24,9 @@ export async function makeStage(canvas) {
     camera = new T.PerspectiveCamera((2 * Math.atan(496 / 1550) * 180) / PI, 1586 / 992, 3, 4800)
   const rain = new T.Scene()
   const loader = new T.TextureLoader()
+  const format = bounds(canvas.clientWidth, canvas.clientHeight).phone ? ".webp" : ".png"
   const [exterior, house] = await Promise.all(
-    ["exterior", "house"].map((name) => loader.loadAsync("media/" + name + ".png")),
+    ["exterior", "house"].map((name) => loader.loadAsync("media/" + name + format)),
   )
   for (const m of [exterior, house]) {
     m.wrapS = m.wrapT = T.MirroredRepeatWrapping
